@@ -44,12 +44,18 @@ To get the `length`, use your terminal and the stat command:
 ```bash
 # Output the size of each of the m4a files in the audio directory
 cd audio
+# linux
 for file in *.m4a; do echo -e "$file: $(stat -c%s "$file")"; done
+# macos
+for file in *.m4a; do echo -e "$file: $(stat -f%z "$file")"; done
 ```
 
 ```bash
 # Output the size of a single m4a
+# linux
 stat -c%s file.m4a
+# macos
+stat -f%z file.m4a
 ```
 
 ## `author` attribute 
