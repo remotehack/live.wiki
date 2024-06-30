@@ -38,6 +38,15 @@ These need to be unique or the ordering gets all weird.
 ## `duration` attribute
 This is the duration in minutes and seconds.
 
+You can use `afinfo` and some `grep/awk` on macos to gather this:
+
+```bash
+# on macos
+afinfo file.m4a | grep duration | awk '{seconds=$3; hours=int(seconds/3600); minutes=int((seconds%3600)/60); seconds=int(seconds%60); printf "%02d:%02d:%02d\n", hours, minutes, seconds}'
+```
+
+or alternatively open the file in a media player and note the duration
+
 ## `length` attribute
 To get the `length`, use your terminal and the stat command:
 
